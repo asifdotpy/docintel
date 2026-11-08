@@ -58,14 +58,17 @@ See `docs/DECISIONS.md` for the full rationale.
 
 ### GitHub Codespaces
 
-The browser must be able to reach the API URL directly, so `localhost:8000`
-only works when the browser and API are on the same machine. In Codespaces:
+The frontend proxies `/api/*` to the backend (`API_PROXY_TARGET`, default
+`http://127.0.0.1:8000`), so only the frontend port needs to be opened. In
+Codespaces:
 
-1. Forward ports `3000` (web) and `8000` (API).
-2. Set `NEXT_PUBLIC_API_URL` to the forwarded API URL, for example
-   `https://<codespace>-8000.app.github.dev`, before starting the frontend.
-3. The backend allows localhost ports and `*.app.github.dev` origins by default.
-   For a custom domain, add it to `CORS_ORIGINS` in `.env`.
+1. Forward port `3000` (web). The browser calls `/api` on the same origin and
+   Next.js proxies it to the backend.
+2. If the API runs on a different host, set `API_PROXY_TARGET` before
+   `npm run dev`/`npm run build`.
+3. To bypass the proxy and call a separate API origin directly, set
+   `NEXT_PUBLIC_API_URL`. The backend allows localhost ports and
+   `*.app.github.dev` origins by default; add custom domains to `CORS_ORIGINS`.
 
 The Tailwind v4 pipeline uses `@tailwindcss/postcss` via
 `apps/web/postcss.config.mjs`. If the UI renders as unstyled text, check that

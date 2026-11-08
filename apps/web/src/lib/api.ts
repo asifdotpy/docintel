@@ -1,4 +1,7 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+// Empty by default: requests go to the Next.js origin and are proxied to the
+// backend by the rewrite in next.config.ts. Set NEXT_PUBLIC_API_URL only when
+// the browser must call a separately hosted API origin.
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 export async function uploadDocuments(files: File[]): Promise<{ document_ids: string[]; job_ids: string[] }> {
   const form = new FormData();
