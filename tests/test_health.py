@@ -21,6 +21,13 @@ def test_cors_allows_frontend_origin() -> None:
     assert response.headers["access-control-allow-origin"] == "http://localhost:3000"
 
 
+def test_cors_allows_codespace_forwarded_origin() -> None:
+    origin = "https://example-3000.app.github.dev"
+    response = client.get("/health", headers={"Origin": origin})
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == origin
+
+
 def test_cors_preflight_allows_upload() -> None:
     response = client.options(
         "/api/documents/upload",

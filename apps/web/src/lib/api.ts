@@ -23,7 +23,13 @@ export async function getJob(id: string): Promise<{ id: string; status: string; 
 }
 
 export async function getDocument(id: string): Promise<{
-  document: { id: string; filename: string; status: string };
+  document: {
+    id: string;
+    filename: string;
+    status: string;
+    content_type?: string | null;
+    size?: number | null;
+  };
   extraction: Record<string, unknown> | null;
   validation_errors: { id: number; code: string; field: string | null; message: string }[];
 }> {

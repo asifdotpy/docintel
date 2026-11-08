@@ -12,6 +12,8 @@ wheels/
 
 # Local
 .env
+*.swp
+*.swo
 board.json.lock
 data/uploads/**
 !data/uploads/.gitkeep

@@ -9,7 +9,7 @@
 The application is implemented and was re-verified end to end on 2026-11-07:
 upload → background job → extraction → validation → document retrieval, plus
 keyword/semantic search, manual correction, and duplicate detection. The backend
-test suite passes (92 tests), ruff is clean, and the Next.js production build
+test suite passes (93 tests), ruff is clean, and the Next.js production build
 succeeds.
 
 The evaluation evidence remains small: the labeled benchmark contains four
@@ -32,7 +32,10 @@ candidate-provided items and still need to be prepared/attached separately.
 - Browser access from the Next.js frontend was unblocked by adding CORS
   middleware and a configurable `CORS_ORIGINS` setting.
 - The upload UI now polls job status and links to the completed document.
-- Frontend pages load and the production build completes.
+- Frontend pages load, `npm run lint` is clean, and the production build
+  completes.
+- Tailwind v4 utilities are generated through `@tailwindcss/postcss`; a missing
+  PostCSS config was the cause of the unstyled-UI issue.
 - `.env` is not tracked by Git; API keys are supplied locally via environment
   variables.
 
@@ -72,7 +75,7 @@ See [the evaluation report](./docs/eval/report.md) and
 | 3. Architecture diagram and database schema | Recorded in `docs/architecture.md`, SQLAlchemy models, and Alembic migrations. |
 | 4. Working backend and frontend | Verified end to end on 2026-11-07: upload, job processing, extraction, validation, retrieval, search, and correction. Frontend production build passes. |
 | 5. PDF/image/Excel/CSV pipelines | Implemented and exercised by tests plus the evaluation corpus (PDF, JPG, TIFF, PNG, XLSX, XLS, CSV, multi-page/multi-sheet, corrupt/empty files). |
-| 6. Automated tests and results | `PYTHONPATH=src uv run pytest -q` → **92 passed**. `uv run ruff check .` → clean. |
+| 6. Automated tests and results | `PYTHONPATH=src uv run pytest -q` → **93 passed**. `uv run ruff check .` → clean. |
 | 7. Evaluation report | Present in `docs/eval/report.md` with the fresh run above and explicit small-sample limitations. |
 | 8. Recorded walkthrough | **Pending candidate action.** `docs/walkthrough.md` is a script, not a recording. |
 | 9. AI prompts/disclosure | Present in `docs/AI_DISCLOSURE.md` and the extraction prompt source. |
@@ -87,9 +90,3 @@ See [the evaluation report](./docs/eval/report.md) and
 4. Attach/link the portfolio and completed assessment.
 5. Reply All to the original email thread and keep `apply@careguidebd.com`
    included. Do not claim production-scale accuracy or unverified metrics.
-
-## Known environment note
-
-`npm run build` succeeds, but ESLint prints a plugin-load error caused by a
-corrupted local `node_modules` (`Cannot find module './Call'`). A clean
-`npm ci` in `apps/web` resolves it; it does not block the production build.

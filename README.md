@@ -56,6 +56,21 @@ See `docs/DECISIONS.md` for the full rationale.
 
    Open http://localhost:3000.
 
+### GitHub Codespaces
+
+The browser must be able to reach the API URL directly, so `localhost:8000`
+only works when the browser and API are on the same machine. In Codespaces:
+
+1. Forward ports `3000` (web) and `8000` (API).
+2. Set `NEXT_PUBLIC_API_URL` to the forwarded API URL, for example
+   `https://<codespace>-8000.app.github.dev`, before starting the frontend.
+3. The backend allows localhost ports and `*.app.github.dev` origins by default.
+   For a custom domain, add it to `CORS_ORIGINS` in `.env`.
+
+The Tailwind v4 pipeline uses `@tailwindcss/postcss` via
+`apps/web/postcss.config.mjs`. If the UI renders as unstyled text, check that
+this file exists and restart the dev server.
+
 ## Tests
 
 ```bash

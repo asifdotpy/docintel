@@ -2,7 +2,7 @@
 
 ## Status
 
-All 19 tracked tasks are complete. The backend suite passes (92 tests), ruff is
+All 19 tracked tasks are complete. The backend suite passes (93 tests), ruff is
 clean, the frontend production build succeeds, and the application was verified
 end to end on 2026-11-07 with live Gemini extraction.
 
@@ -75,5 +75,3 @@ Gemini `gemini-3.5-flash-lite` via
 - Attach/link the portfolio.
 - Push the current changes and submit via Reply All to the original email by
   November 8, 2026, 3:39 AM, keeping `apply@careguidebd.com` included.
-- Optional: run `npm ci` in `apps/web` to clear the local ESLint plugin corruption
-  (the production build already succeeds).

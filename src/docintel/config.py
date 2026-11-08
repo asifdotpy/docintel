@@ -14,6 +14,11 @@ class Settings(BaseSettings):
     embedding_dim: int = 384
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    cors_origin_regex: str = (
+        r"https://[a-z0-9-]+\.app\.github\.dev"
+        r"|http://localhost:\d+"
+        r"|http://127\.0\.0\.1:\d+"
+    )
 
     model_config = SettingsConfigDict(
         env_file=".env",
